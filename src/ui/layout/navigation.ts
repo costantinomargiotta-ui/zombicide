@@ -23,6 +23,9 @@ export const SIDE_ITEMS: NavItem[] = [
   { sub: 'note', label: 'Note', icon: NotebookPen },
 ];
 
+/** Portale che raccoglie le app dei giochi: pagina privata, esterna a questa app. */
+export const PORTAL_URL = 'https://claude.ai/artifact/4ty14MBvLN3qdopyC7jeNu';
+
 /** Schede interne: ogni gruppo appartiene a una voce del menu principale. */
 export const SECTION_TABS: Record<string, NavItem[]> = {
   campagne: [
