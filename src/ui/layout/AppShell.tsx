@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Bell as Bell_, CircleUserRound, Globe, Menu, Search, Users, X } from 'lucide-react';
+import { Bell as Bell_, CircleUserRound, Globe, LayoutGrid, Menu, Search, Users, X } from 'lucide-react';
 import { useRecentActivities } from '../../data/hooks';
 import { useSyncStatus } from '../../data/syncController';
 import { relativeTime } from '../../lib/format';
@@ -8,7 +8,7 @@ import { UNIVERSES } from '../../domain/universes';
 import { UNIVERSE_IDS } from '../../domain/types';
 import { scopedPath, useScope } from '../../lib/scope';
 import { UniverseEmblem } from '../components/UniverseEmblem';
-import { NAV_ITEMS, SECTION_TABS, SIDE_ITEMS, navOwner, sectionOf } from './navigation';
+import { NAV_ITEMS, PORTAL_URL, SECTION_TABS, SIDE_ITEMS, navOwner, sectionOf } from './navigation';
 import { BloodEdge, HeaderScenery, PaintSplatter } from './Scenery';
 
 function Logo() {
@@ -152,10 +152,13 @@ function SideLinks({ onNavigate }: { onNavigate?: () => void }) {
     <nav aria-label="Collegamenti" className="flex flex-col">
       {links.map(({ sub, label, icon: Icon }) => (
         <NavLink key={sub} to={path(sub)} onClick={onNavigate}
-          className={({ isActive }) => `focus-ring flex items-center gap-3 border-b border-white/10 px-2 py-2 text-[17px] transition last:border-0 hover:bg-white/5 ${isActive ? 'text-[var(--accent-2)]' : ''}`}>
+          className={({ isActive }) => `focus-ring flex items-center gap-3 border-b border-white/10 px-2 py-2 text-[17px] transition hover:bg-white/5 ${isActive ? 'text-[var(--accent-2)]' : ''}`}>
           <Icon className="size-5 shrink-0" aria-hidden />{label}
         </NavLink>
       ))}
+      <a href={PORTAL_URL} className="focus-ring flex items-center gap-3 px-2 py-2 text-[17px] transition hover:bg-white/5">
+        <LayoutGrid className="size-5 shrink-0" aria-hidden />Portale dei giochi
+      </a>
     </nav>
   );
 }
